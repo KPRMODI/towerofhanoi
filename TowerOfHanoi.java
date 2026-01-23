@@ -65,12 +65,25 @@ public class TowerOfHanoi {
     private static void moveDisk(char origin, char to) {
     ArrayList<Integer> originalPeg = getPeg(origin);
     ArrayList<Integer> toPeg = getPeg(to);
+    int removelast = 0;
+    if (origin == 'A'){
+        removelast = originalPeg.remove(originalPeg.size()-1);
+        toPeg.add(removelast);
+        moveCount += 1;
+    }
+    if (origin == 'B'){
+        removelast = originalPeg.remove(originalPeg.size()-1);
+        toPeg.add(removelast);
+        moveCount += 1;
+    }
+    if (origin == 'C'){
+        removelast = originalPeg.remove(originalPeg.size()-1);
+        toPeg.add(removelast);
+        moveCount += 1;
+    }
 
-    int disk = originalPeg.remove(originalPeg.size()-1);
-    toPeg.add(disk);
-    moveCount += 1;
 
-    System.out.println("Move disk " + disk + " from " + origin + " to " + to);
+    System.out.println("Move disk " + removelast + " from " + origin + " to " + to);
     displayTowers();
 }
 
