@@ -22,7 +22,9 @@ import java.util.ArrayList;
  * @author Karan Modi
  */
 public class TowerOfHanoi {
-    
+    private static ArrayList<Integer> pegA = new ArrayList<>();
+    private static ArrayList<Integer> pegB = new ArrayList<>();
+    private static ArrayList<Integer> pegC = new ArrayList<>();
     // Part 3: Move counter (you'll add this)
     private static int moveCount = 0;
     
@@ -43,33 +45,48 @@ public class TowerOfHanoi {
      * @param auxiliary the auxiliary peg (e.g., 'B')
      */
     public static void moveDisks(int n, char source, char destination, char auxiliary) {
-        ArrayList<Integer> pegA = new ArrayList<Integer>();
-        ArrayList<Integer> pegB = new ArrayList<Integer>();
-        ArrayList<Integer> pegC = new ArrayList<Integer>();
-        for (int i = 1; i<=n; i++){
-            pegA.add(i);
-        }
-        for(int x : pegA){
-            System.out.println(x);
-        }
+
         // TODO: Implement base case
         if (n == 1){
-            System.out.println("Move disk: " + n + "from" + source + " to " + auxiliary);
-            pegA.remove(0);
-            pegB.add(n);
-            moveCount += 1;
+            moveDisk(source, destination);
+            return;
         }
-        
         // TODO: Implement recursive case (3 steps)
 
-        //moveDisks(n-1, source, auxiliary, destination);
+        moveDisks(n-1, source, auxiliary, destination);
 
-        //moveDisks(n, source, destination, auxiliary);
+        moveDisk(source, destination);
 
-        //moveDisks(n-1, auxiliary, destination, source);
+        moveDisks(n-1, auxiliary, destination, source);
+ 
+        
         
     }
-    
+    private static void moveDisk(char origin, char to) {
+    ArrayList<Integer> originalPeg = getPeg(origin);
+    ArrayList<Integer> toPeg = getPeg(to);
+
+    int disk = originalPeg.remove(originalPeg.size()-1);
+    toPeg.add(disk);
+    moveCount += 1;
+
+    System.out.println("Move disk " + disk + " from " + origin + " to " + to);
+    displayTowers();
+}
+
+    private static ArrayList<Integer> getPeg(char peg) {
+    if (peg == 'A'){
+        return pegA;
+    } 
+    if (peg == 'B') {
+        return pegB;
+    }
+    if (peg == 'C'){
+        return pegC;
+    }
+        return null; 
+}
+
     /**
      * PART 2: Add visualization
      * 
@@ -118,6 +135,11 @@ public class TowerOfHanoi {
     public static void main(String[] args) {
         int n = 3; // Start with 3 disks
         
+        for (int i = n; i >= 1; i--) {
+            pegA.add(i);
+        }
+
+        
         System.out.println("Tower of Hanoi - " + n + " disks");
         System.out.println("Moving disks from A to C using B\n");
         
@@ -133,6 +155,12 @@ public class TowerOfHanoi {
         // Test with different numbers of disks
         System.out.println("\n\n=== Try with 4 disks ===");
         moveCount = 0;
+        n = 4;
+        pegA.clear();
+        for (int i = n; i >= 1; i++) {
+            pegA.add(i);
+        }
+
         moveDisks(4, 'A', 'C', 'B');
         printStatistics(4);
     }
