@@ -63,22 +63,21 @@ public class TowerOfHanoi {
         
     }
     private static void moveDisk(char origin, char to) {
-    ArrayList<Integer> originalPeg = getPeg(origin);
-    ArrayList<Integer> toPeg = getPeg(to);
+    ArrayList<Integer> addpeg = getPeg(to);
     int removelast = 0;
     if (origin == 'A'){
-        removelast = originalPeg.remove(originalPeg.size()-1);
-        toPeg.add(removelast);
+        removelast = pegA.remove(pegA.size()-1);
+        addpeg.add(removelast);
         moveCount += 1;
     }
     if (origin == 'B'){
-        removelast = originalPeg.remove(originalPeg.size()-1);
-        toPeg.add(removelast);
+        removelast = pegB.remove(pegB.size()-1);
+        addpeg.add(removelast);
         moveCount += 1;
     }
     if (origin == 'C'){
-        removelast = originalPeg.remove(originalPeg.size()-1);
-        toPeg.add(removelast);
+        removelast = pegC.remove(pegC.size()-1);
+        addpeg.add(removelast);
         moveCount += 1;
     }
 
@@ -99,6 +98,7 @@ public class TowerOfHanoi {
     }
         return null; 
 }
+
 
     /**
      * PART 2: Add visualization
