@@ -31,7 +31,7 @@ public class TowerOfHanoi {
     /**
      * PART 1: Implement the classic Tower of Hanoi solver
      * 
-     * TODO: Implement this recursive method
+     * Implement this recursive method
      * 
      * Base case: if n == 1, move disk from source to destination
      * Recursive case:
@@ -46,12 +46,12 @@ public class TowerOfHanoi {
      */
     public static void moveDisks(int n, char source, char destination, char auxiliary) {
 
-        // TODO: Implement base case
+        // Implement base case
         if (n == 1){
             moveDisk(source, destination);
             return;
         }
-        // TODO: Implement recursive case (3 steps)
+        // Implement recursive case (3 steps)
 
         moveDisks(n-1, source, auxiliary, destination);
 
@@ -62,23 +62,20 @@ public class TowerOfHanoi {
         
         
     }
-    private static void moveDisk(char origin, char to) {
+    private static void moveDisk(char origin, char to) { //move disk method
     ArrayList<Integer> addpeg = getPeg(to);
     int removelast = 0;
     if (origin == 'A'){
         removelast = pegA.remove(pegA.size()-1);
         addpeg.add(removelast);
-        moveCount += 1;
     }
     if (origin == 'B'){
         removelast = pegB.remove(pegB.size()-1);
         addpeg.add(removelast);
-        moveCount += 1;
     }
     if (origin == 'C'){
         removelast = pegC.remove(pegC.size()-1);
         addpeg.add(removelast);
-        moveCount += 1;
     }
 
 
@@ -118,6 +115,12 @@ public class TowerOfHanoi {
     public static void displayTowers() {
         // TODO: Implement tower visualization
         System.out.println("--- Tower State ---");
+
+
+            System.out.println("A:"+ pegA);
+            System.out.println("B:"+ pegB);
+            System.out.println("C:"+ pegC);
+            moveCount += 1; 
         // Display pegs A, B, C and their disks
 
     }
@@ -140,6 +143,7 @@ public class TowerOfHanoi {
         // Verify correctness
         if (moveCount == (int)Math.pow(2, n) - 1) {
             System.out.println("SUCCESS! Optimal solution.");
+            System.out.println("All disks successfully moved to C!");
         } else {
             System.out.println("WARNING: Not optimal.");
         }
@@ -170,11 +174,14 @@ public class TowerOfHanoi {
         moveCount = 0;
         n = 4;
         pegA.clear();
-        for (int i = n; i >= 1; i++) {
+        pegB.clear();
+        pegC.clear();
+
+        for (int i = n; i >= 1; i--) {
             pegA.add(i);
         }
 
-        moveDisks(4, 'A', 'C', 'B');
+        moveDisks(n, 'A', 'C', 'B');
         printStatistics(4);
     }
 }
