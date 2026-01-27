@@ -22,6 +22,7 @@ import java.util.ArrayList;
  * @author Karan Modi
  */
 public class TowerOfHanoi {
+    // peg array list variables
     private static ArrayList<Integer> pegA = new ArrayList<>();
     private static ArrayList<Integer> pegB = new ArrayList<>();
     private static ArrayList<Integer> pegC = new ArrayList<>();
@@ -49,8 +50,8 @@ public class TowerOfHanoi {
         // Implement base case
         if (n == 1){
             moveDisk(source, destination);
-            return;
         }
+        else{
         // Implement recursive case (3 steps)
 
         moveDisks(n-1, source, auxiliary, destination);
@@ -59,15 +60,18 @@ public class TowerOfHanoi {
 
         moveDisks(n-1, auxiliary, destination, source);
  
+        }
         
         
     }
     private static void moveDisk(char origin, char to) { //move disk method
-    ArrayList<Integer> addpeg = getPeg(to);
-    int removelast = 0;
+
+    ArrayList<Integer> addpeg = getPeg(to); // list which gets peg from getPet method
+    int removelast = 0; //declaration of var
+
     if (origin == 'A'){
-        removelast = pegA.remove(pegA.size()-1);
-        addpeg.add(removelast);
+        removelast = pegA.remove(pegA.size()-1); //removes last index of array list
+        addpeg.add(removelast); //adds to from of peg which its going to
     }
     if (origin == 'B'){
         removelast = pegB.remove(pegB.size()-1);
@@ -80,10 +84,11 @@ public class TowerOfHanoi {
 
 
     System.out.println("Move disk " + removelast + " from " + origin + " to " + to);
-    displayTowers();
-}
+    displayTowers(); //displays the towers
+    }
 
     private static ArrayList<Integer> getPeg(char peg) {
+    // gets the peg for the moveDisk function due to them being arraylist
     if (peg == 'A'){
         return pegA;
     } 
@@ -113,14 +118,14 @@ public class TowerOfHanoi {
      * Consider using ArrayList<Integer> for each peg.
      */
     public static void displayTowers() {
-        // TODO: Implement tower visualization
+        // Implement tower visualization
         System.out.println("--- Tower State ---");
 
 
             System.out.println("A:"+ pegA);
             System.out.println("B:"+ pegB);
             System.out.println("C:"+ pegC);
-            moveCount += 1; 
+            moveCount += 1; //adds 1 to movecount
         // Display pegs A, B, C and their disks
 
     }
@@ -134,7 +139,7 @@ public class TowerOfHanoi {
      * 3. Optional: Add validation to ensure no illegal moves
      */
     public static void printStatistics(int n) {
-        // TODO: Print statistics
+        // Print statistics
         System.out.println("\n=== Statistics ===");
         System.out.println("Number of disks: " + n);
         System.out.println("Total moves: " + moveCount);
@@ -173,7 +178,7 @@ public class TowerOfHanoi {
         System.out.println("\n\n=== Try with 4 disks ===");
         moveCount = 0;
         n = 4;
-        pegA.clear();
+        pegA.clear(); //clears array lists to conduct the test again
         pegB.clear();
         pegC.clear();
 
@@ -182,6 +187,6 @@ public class TowerOfHanoi {
         }
 
         moveDisks(n, 'A', 'C', 'B');
-        printStatistics(4);
+        printStatistics(n);
     }
 }
